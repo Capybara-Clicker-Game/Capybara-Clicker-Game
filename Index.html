@@ -1,0 +1,1227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffcf70">
+<link rel="icon" type="image/png" href="icon.png">
+<title>CAPYBARA CLICKER | Triple T Studios</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#382219;
+  --cream:#fff4d9;
+  --orange:#ffad35;
+  --green:#83c968;
+  --brown:#a96b42;
+  --thick:5px solid var(--ink);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Fredoka',sans-serif;
+  color:var(--ink);
+  background:#a8d88a;
+  overflow-x:hidden;
+}
+
+button {
+  font-family:inherit;
+  color:var(--ink);
+  cursor:pointer;
+}
+
+#loading {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#ffcf70;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  font-size:clamp(25px,5vw,48px);
+  font-weight:700;
+  text-align:center;
+  transition:opacity .5s;
+}
+
+.loading-mascot {
+  font-size:85px;
+  animation:loadingBounce .7s infinite alternate;
+}
+
+#loading small {
+  font-size:18px;
+  margin-top:12px;
+}
+
+@keyframes loadingBounce {
+  to { transform:translateY(-13px) rotate(5deg); }
+}
+
+/* HEADER */
+
+header {
+  background:#ffcf70;
+  border-bottom:6px solid var(--ink);
+  padding:10px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  position:relative;
+  z-index:5;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:clamp(22px,4vw,35px);
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+.brand span {
+  color:#b75c28;
+}
+
+.game-icon {
+  width:60px;
+  height:60px;
+  object-fit:contain;
+  background:#fff1ce;
+  border:4px solid var(--ink);
+  border-radius:17px;
+  padding:3px;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.pill {
+  background:var(--cream);
+  border:4px solid var(--ink);
+  border-radius:15px;
+  padding:8px 13px;
+  font-size:16px;
+  font-weight:700;
+  box-shadow:0 3px 0 var(--ink);
+}
+
+/* MAIN LAYOUT */
+
+main {
+  width:min(1350px,100%);
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 390px;
+  gap:20px;
+}
+
+.panel {
+  background:var(--cream);
+  border:var(--thick);
+  border-radius:24px;
+  box-shadow:0 7px 0 var(--ink);
+}
+
+/* CLICKING AREA */
+
+.play-area {
+  min-height:620px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:#a9ddf0;
+  padding:25px;
+  isolation:isolate;
+}
+
+.sun {
+  position:absolute;
+  width:95px;
+  height:95px;
+  right:35px;
+  top:30px;
+  background:#ffdb67;
+  border:var(--thick);
+  border-radius:50%;
+  z-index:-1;
+}
+
+.cloud {
+  position:absolute;
+  width:125px;
+  height:43px;
+  left:35px;
+  top:110px;
+  background:#fffdf0;
+  border:4px solid var(--ink);
+  border-radius:50px;
+  z-index:-1;
+}
+
+.cloud:before,
+.cloud:after {
+  content:"";
+  position:absolute;
+  background:#fffdf0;
+  border:4px solid var(--ink);
+  border-radius:50%;
+}
+
+.cloud:before {
+  width:42px;
+  height:42px;
+  left:15px;
+  top:-23px;
+}
+
+.cloud:after {
+  width:57px;
+  height:57px;
+  left:49px;
+  top:-34px;
+}
+
+.cloud-two {
+  position:absolute;
+  right:15%;
+  top:180px;
+  transform:scale(.7);
+  opacity:.9;
+}
+
+.grass {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:95px;
+  background:#78c45d;
+  border-top:6px solid var(--ink);
+  z-index:-1;
+}
+
+.grass:before {
+  content:"";
+  position:absolute;
+  top:-27px;
+  left:-5%;
+  width:110%;
+  height:40px;
+  background:#78c45d;
+  border-radius:50%;
+}
+
+.stats {
+  text-align:center;
+  z-index:2;
+  margin-top:12px;
+}
+
+.coins {
+  font-size:clamp(32px,5vw,52px);
+  font-weight:700;
+  text-shadow:2px 3px 0 #fff;
+}
+
+.cps {
+  font-size:19px;
+  font-weight:600;
+  background:#fff3d5;
+  border:4px solid var(--ink);
+  border-radius:15px;
+  padding:5px 13px;
+  display:inline-block;
+  margin-top:5px;
+}
+
+#capy {
+  z-index:3;
+  border:0;
+  background:none;
+  padding:0;
+  margin:15px 0 10px;
+  transition:transform .12s;
+  filter:drop-shadow(0 9px 0 rgba(56,34,25,.25));
+  -webkit-tap-highlight-color:transparent;
+}
+
+#capy img {
+  display:block;
+  width:min(390px,75vw);
+  height:auto;
+  object-fit:contain;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+#capy:active {
+  transform:scale(.92) rotate(-3deg);
+}
+
+#capy.bounce {
+  animation:capyBounce .2s ease;
+}
+
+@keyframes capyBounce {
+  0%,100% { transform:scale(1); }
+  45% { transform:scale(1.09) rotate(-2deg); }
+}
+
+.click-hint {
+  z-index:3;
+  font-size:19px;
+  font-weight:700;
+  text-align:center;
+  background:#fff3d5;
+  border:4px solid var(--ink);
+  border-radius:14px;
+  padding:8px 14px;
+  margin-bottom:70px;
+}
+
+/* CLICK PARTICLES */
+
+.float {
+  position:absolute;
+  z-index:8;
+  pointer-events:none;
+  font-size:27px;
+  font-weight:700;
+  text-shadow:2px 2px white;
+  white-space:nowrap;
+  animation:floatUp .85s forwards;
+}
+
+@keyframes floatUp {
+  from {
+    opacity:1;
+    transform:translateY(0) scale(.8);
+  }
+  to {
+    opacity:0;
+    transform:translateY(-95px) scale(1.3);
+  }
+}
+
+.particle {
+  position:absolute;
+  z-index:8;
+  pointer-events:none;
+  font-size:19px;
+  animation:particleFly .7s forwards;
+}
+
+@keyframes particleFly {
+  to {
+    opacity:0;
+    transform:translate(var(--x),var(--y)) rotate(100deg);
+  }
+}
+
+/* SIDE PANELS */
+
+.side {
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+  min-width:0;
+}
+
+.shop,
+.upgrades,
+.achievements {
+  padding:17px;
+}
+
+.section-title {
+  font-size:25px;
+  font-weight:700;
+  border-bottom:5px solid var(--ink);
+  padding-bottom:9px;
+  margin-bottom:13px;
+}
+
+/* GENERATORS */
+
+.generator {
+  background:#ffe0a0;
+  border:4px solid var(--ink);
+  border-radius:17px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:11px 0;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .12s;
+}
+
+.generator:hover {
+  transform:translateY(-2px);
+}
+
+.gen-icon {
+  width:53px;
+  height:53px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:#fff4d8;
+  border:4px solid var(--ink);
+  border-radius:14px;
+  font-size:31px;
+}
+
+.gen-info {
+  flex:1;
+  min-width:0;
+}
+
+.gen-name {
+  font-size:17px;
+  font-weight:700;
+}
+
+.gen-desc {
+  font-size:12px;
+  line-height:1.3;
+}
+
+.gen-count {
+  font-size:12px;
+  font-weight:700;
+  color:#765039;
+}
+
+.gen-cost {
+  font-size:14px;
+  font-weight:700;
+  margin-top:3px;
+}
+
+.buy {
+  background:#83d16b;
+  border:4px solid var(--ink);
+  border-radius:12px;
+  padding:9px 11px;
+  font-weight:700;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .1s,box-shadow .1s;
+}
+
+.buy:active {
+  transform:translateY(4px);
+  box-shadow:none;
+}
+
+button:disabled {
+  opacity:.42;
+  cursor:not-allowed;
+}
+
+/* UPGRADES */
+
+.upgrade {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:10px 0;
+  background:#d5edb6;
+  border:4px solid var(--ink);
+  border-radius:14px;
+  padding:10px;
+}
+
+.upgrade-name {
+  font-size:16px;
+  font-weight:700;
+}
+
+.upgrade-desc {
+  font-size:12px;
+}
+
+.upgrade button {
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:10px;
+  padding:8px;
+  font-weight:700;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement {
+  background:#fff0c9;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  padding:9px;
+  margin:8px 0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:600;
+}
+
+.achievement.locked {
+  opacity:.43;
+}
+
+.achievement-icon {
+  font-size:24px;
+}
+
+/* GOLDEN ORANGE */
+
+#golden {
+  position:fixed;
+  z-index:20;
+  display:none;
+  font-size:58px;
+  background:none;
+  border:0;
+  filter:drop-shadow(4px 5px 0 var(--ink));
+  animation:goldPulse .65s infinite alternate;
+  cursor:pointer;
+}
+
+@keyframes goldPulse {
+  to {
+    transform:scale(1.2) rotate(12deg);
+  }
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#fff3d5;
+  border:4px solid var(--ink);
+  border-radius:15px;
+  padding:12px 20px;
+  z-index:30;
+  font-weight:700;
+  font-size:16px;
+  box-shadow:0 5px 0 var(--ink);
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  text-align:center;
+  width:max-content;
+  max-width:90%;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* FOOTER */
+
+footer {
+  text-align:center;
+  padding:25px 10px;
+  font-weight:700;
+  font-size:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  main {
+    grid-template-columns:1fr;
+  }
+
+  .play-area {
+    min-height:560px;
+  }
+
+  .side {
+    display:grid;
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:500px) {
+  header {
+    padding:9px;
+  }
+
+  .game-icon {
+    width:47px;
+    height:47px;
+  }
+
+  .brand {
+    font-size:21px;
+  }
+
+  .pill {
+    font-size:13px;
+    padding:6px 9px;
+  }
+
+  main {
+    padding:10px;
+    gap:16px;
+  }
+
+  .play-area {
+    min-height:490px;
+    padding:12px;
+  }
+
+  .section-title {
+    font-size:22px;
+  }
+
+  .click-hint {
+    font-size:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="loading-mascot">🐹</div>
+  TRIPLE T STUDIOS PRESENTS...
+  <small>CAPYBARA CLICKER</small>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <img src="icon.png" class="game-icon" alt="Capybara Clicker icon">
+    <div>CAPYBARA <span>CLICKER</span></div>
+  </div>
+
+  <div class="header-right">
+    <div class="pill" id="headerCoins">🪙 0</div>
+    <div class="pill">💾 AUTOSAVE</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- MAIN CLICKING AREA -->
+  <section class="panel play-area" id="playArea">
+
+    <div class="sun"></div>
+    <div class="cloud"></div>
+    <div class="cloud cloud-two"></div>
+
+    <div class="stats">
+      <div class="coins" id="coins">0 oranges</div>
+      <div class="cps" id="cps">0 oranges per second</div>
+    </div>
+
+    <!-- ACTUAL CAPYBARA IMAGE -->
+    <button id="capy" aria-label="Click the capybara">
+      <img src="capybara.png" alt="Cute capybara holding an orange">
+    </button>
+
+    <div class="click-hint">
+      CLICK THE CAPYBARA!
+    </div>
+
+    <div class="grass"></div>
+  </section>
+
+  <!-- SHOP AND UPGRADES -->
+  <aside class="side">
+
+    <section class="panel shop">
+      <div class="section-title">🛒 GENERATOR SHOP</div>
+      <div id="generatorList"></div>
+    </section>
+
+    <section class="panel upgrades">
+      <div class="section-title">✨ UPGRADES</div>
+      <div id="upgradeList"></div>
+    </section>
+
+    <section class="panel achievements">
+      <div class="section-title">🏆 ACHIEVEMENTS</div>
+      <div id="achievements"></div>
+    </section>
+
+  </aside>
+</main>
+
+<footer>
+  MADE WITH 🧡 BY TRIPLE T STUDIOS
+</footer>
+
+<button id="golden" aria-label="Collect golden orange">🍊</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================
+   CAPYBARA CLICKER
+   TRIPLE T STUDIOS
+===================================== */
+
+const generators = [
+  {
+    name:"Capy Baby",
+    icon:"🐹",
+    desc:"A tiny helper capybara.",
+    base:15,
+    rate:0.2
+  },
+  {
+    name:"Orange Tree",
+    icon:"🌳",
+    desc:"Grows fresh oranges.",
+    base:100,
+    rate:1
+  },
+  {
+    name:"Capy Farm",
+    icon:"🌿",
+    desc:"A whole farm of capys.",
+    base:550,
+    rate:5
+  },
+  {
+    name:"Hot Spring",
+    icon:"♨️",
+    desc:"Relaxing orange production.",
+    base:3000,
+    rate:22
+  },
+  {
+    name:"Capy Village",
+    icon:"🏡",
+    desc:"A growing capy community.",
+    base:12000,
+    rate:90
+  },
+  {
+    name:"Capy Kingdom",
+    icon:"👑",
+    desc:"The ultimate orange empire.",
+    base:60000,
+    rate:350
+  }
+];
+
+const upgrades = [
+  {
+    name:"Better Clicks",
+    desc:"Double your clicking power!",
+    cost:100,
+    type:"click"
+  },
+  {
+    name:"Orange Gloves",
+    desc:"Double your clicking power again!",
+    cost:1000,
+    type:"click"
+  },
+  {
+    name:"Super Capy",
+    desc:"Double all generator production!",
+    cost:5000,
+    type:"production"
+  },
+  {
+    name:"Mega Capy",
+    desc:"Double all generator production again!",
+    cost:25000,
+    type:"production"
+  },
+  {
+    name:"Golden Paws",
+    desc:"Triple your clicking power!",
+    cost:75000,
+    type:"clickTriple"
+  }
+];
+
+const achievementList = [
+  {
+    name:"First Orange",
+    description:"Collect your first orange.",
+    test:s=>s.total>=1
+  },
+  {
+    name:"Orange Collector",
+    description:"Collect 100 oranges.",
+    test:s=>s.total>=100
+  },
+  {
+    name:"Capy Fan",
+    description:"Collect 1,000 oranges.",
+    test:s=>s.total>=1000
+  },
+  {
+    name:"Small Business",
+    description:"Own 10 generators.",
+    test:s=>s.counts.reduce((a,b)=>a+b,0)>=10
+  },
+  {
+    name:"Orange Empire",
+    description:"Collect 10,000 oranges.",
+    test:s=>s.total>=10000
+  },
+  {
+    name:"Big Business",
+    description:"Own 50 generators.",
+    test:s=>s.counts.reduce((a,b)=>a+b,0)>=50
+  },
+  {
+    name:"Millionaire",
+    description:"Collect 1 million oranges.",
+    test:s=>s.total>=1000000
+  }
+];
+
+/* GAME DATA */
+
+const defaultState = {
+  coins:0,
+  total:0,
+  counts:Array(6).fill(0),
+  boughtUpgrades:[],
+  clickPower:1,
+  multiplier:1,
+  unlockedAchievements:[]
+};
+
+let state = structuredClone(defaultState);
+let goldenVisible = false;
+let lastUpdate = Date.now();
+let lastRender = 0;
+
+/* NUMBER FORMATTING */
+
+function number(n) {
+  if(n>=1e15) return (n/1e15).toFixed(2)+"Q";
+  if(n>=1e12) return (n/1e12).toFixed(2)+"T";
+  if(n>=1e9) return (n/1e9).toFixed(2)+"B";
+  if(n>=1e6) return (n/1e6).toFixed(2)+"M";
+  if(n>=1e3) return (n/1e3).toFixed(1)+"K";
+  return Math.floor(n).toLocaleString();
+}
+
+/* PRODUCTION */
+
+function cps() {
+  return generators.reduce((sum,g,i)=>{
+    return sum+g.rate*state.counts[i];
+  },0)*state.multiplier;
+}
+
+function earn(amount) {
+  state.coins += amount;
+  state.total += amount;
+}
+
+/* NOTIFICATIONS */
+
+function toast(message) {
+  const el=document.getElementById("toast");
+
+  el.textContent=message;
+  el.classList.add("show");
+
+  clearTimeout(toast.timer);
+
+  toast.timer=setTimeout(()=>{
+    el.classList.remove("show");
+  },2300);
+}
+
+/* CLICKING */
+
+function clickCapy(event) {
+  earn(state.clickPower);
+
+  const capy=document.getElementById("capy");
+
+  capy.classList.remove("bounce");
+  void capy.offsetWidth;
+  capy.classList.add("bounce");
+
+  const area=document.getElementById("playArea");
+  const rect=area.getBoundingClientRect();
+
+  const x=event.clientX || rect.left+rect.width/2;
+  const y=event.clientY || rect.top+rect.height/2;
+
+  const f=document.createElement("div");
+
+  f.className="float";
+  f.textContent="+"+number(state.clickPower)+" 🍊";
+  f.style.left=(x-rect.left)+"px";
+  f.style.top=(y-rect.top)+"px";
+
+  area.appendChild(f);
+
+  setTimeout(()=>f.remove(),900);
+
+  createParticles(x-rect.left,y-rect.top);
+
+  update();
+}
+
+function createParticles(x,y) {
+  const area=document.getElementById("playArea");
+
+  for(let i=0;i<4;i++) {
+    const p=document.createElement("div");
+
+    p.className="particle";
+    p.textContent="✨";
+
+    p.style.left=x+"px";
+    p.style.top=y+"px";
+
+    p.style.setProperty("--x",(Math.random()*100-50)+"px");
+    p.style.setProperty("--y",(Math.random()*-100-20)+"px");
+
+    area.appendChild(p);
+
+    setTimeout(()=>p.remove(),750);
+  }
+}
+
+document.getElementById("capy").addEventListener("click",clickCapy);
+
+/* GENERATOR BUYING */
+
+function generatorCost(i) {
+  return Math.floor(
+    generators[i].base*Math.pow(1.16,state.counts[i])
+  );
+}
+
+function buyGenerator(i) {
+  const cost=generatorCost(i);
+
+  if(state.coins<cost) return;
+
+  state.coins-=cost;
+  state.counts[i]++;
+
+  toast("You bought a "+generators[i].name+"!");
+
+  update();
+  save();
+}
+
+/* UPGRADE BUYING */
+
+function buyUpgrade(i) {
+  const u=upgrades[i];
+
+  if(state.boughtUpgrades.includes(i)) return;
+  if(state.coins<u.cost) return;
+
+  state.coins-=u.cost;
+  state.boughtUpgrades.push(i);
+
+  if(u.type==="click") {
+    state.clickPower*=2;
+  }
+
+  if(u.type==="production") {
+    state.multiplier*=2;
+  }
+
+  if(u.type==="clickTriple") {
+    state.clickPower*=3;
+  }
+
+  toast("UPGRADE UNLOCKED: "+u.name+"!");
+
+  update();
+  save();
+}
+
+/* GENERATOR SHOP DISPLAY */
+
+function renderGenerators() {
+  const container=document.getElementById("generatorList");
+
+  container.innerHTML=generators.map((g,i)=>{
+
+    const cost=generatorCost(i);
+    const affordable=state.coins>=cost;
+
+    return `
+      <div class="generator">
+        <div class="gen-icon">${g.icon}</div>
+
+        <div class="gen-info">
+          <div class="gen-name">${g.name}</div>
+          <div class="gen-count">OWNED: ${state.counts[i]}</div>
+          <div class="gen-desc">${g.desc}</div>
+          <div class="gen-cost">${number(cost)} 🍊</div>
+        </div>
+
+        <button
+          class="buy"
+          onclick="buyGenerator(${i})"
+          ${affordable?"":"disabled"}
+        >
+          BUY
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+/* UPGRADE DISPLAY */
+
+function renderUpgrades() {
+  const container=document.getElementById("upgradeList");
+
+  container.innerHTML=upgrades.map((u,i)=>{
+
+    const bought=state.boughtUpgrades.includes(i);
+    const affordable=state.coins>=u.cost;
+
+    return `
+      <div class="upgrade">
+        <div>
+          <div class="upgrade-name">${u.name}</div>
+          <div class="upgrade-desc">${u.desc}</div>
+          <b>${number(u.cost)} 🍊</b>
+        </div>
+
+        <button
+          onclick="buyUpgrade(${i})"
+          ${bought||!affordable?"disabled":""}
+        >
+          ${bought?"OWNED":"BUY"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ACHIEVEMENTS */
+
+function renderAchievements() {
+  const container=document.getElementById("achievements");
+
+  container.innerHTML=achievementList.map((a,i)=>{
+
+    const done=a.test(state);
+
+    if(done && !state.unlockedAchievements.includes(i)) {
+      state.unlockedAchievements.push(i);
+      toast("🏆 ACHIEVEMENT: "+a.name+"!");
+      save();
+    }
+
+    return `
+      <div class="achievement ${done?"":"locked"}">
+        <div class="achievement-icon">${done?"🏆":"🔒"}</div>
+        <div>
+          <b>${a.name}</b><br>
+          <small>${a.description}</small>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* UPDATE EVERYTHING */
+
+function update() {
+  document.getElementById("coins").textContent=
+    number(state.coins)+" oranges";
+
+  document.getElementById("headerCoins").textContent=
+    "🪙 "+number(state.coins);
+
+  document.getElementById("cps").textContent=
+    number(cps())+" oranges per second";
+
+  renderGenerators();
+  renderUpgrades();
+  renderAchievements();
+}
+
+/* SAVE GAME */
+
+function save() {
+  try {
+    localStorage.setItem(
+      "capybaraClickerSave",
+      JSON.stringify(state)
+    );
+  } catch(error) {
+    console.warn("Could not save game:",error);
+  }
+}
+
+/* LOAD GAME */
+
+function load() {
+  try {
+    const raw=localStorage.getItem("capybaraClickerSave");
+
+    if(!raw) return;
+
+    const loaded=JSON.parse(raw);
+
+    state={
+      ...defaultState,
+      ...loaded
+    };
+
+    if(!Array.isArray(state.counts)||state.counts.length!==6) {
+      state.counts=Array(6).fill(0);
+    }
+
+    if(!Array.isArray(state.boughtUpgrades)) {
+      state.boughtUpgrades=[];
+    }
+
+    if(!Array.isArray(state.unlockedAchievements)) {
+      state.unlockedAchievements=[];
+    }
+
+    state.coins=Math.max(0,Number(state.coins)||0);
+    state.total=Math.max(0,Number(state.total)||0);
+    state.clickPower=Math.max(1,Number(state.clickPower)||1);
+    state.multiplier=Math.max(1,Number(state.multiplier)||1);
+
+  } catch(error) {
+    console.warn("Save could not be loaded:",error);
+  }
+}
+
+/* GOLDEN ORANGE EVENT */
+
+function spawnGolden() {
+  if(goldenVisible) return;
+
+  goldenVisible=true;
+
+  const button=document.getElementById("golden");
+
+  button.style.display="block";
+  button.style.left=(8+Math.random()*78)+"%";
+  button.style.top=(15+Math.random()*65)+"%";
+
+  clearTimeout(spawnGolden.timer);
+
+  spawnGolden.timer=setTimeout(()=>{
+    button.style.display="none";
+    goldenVisible=false;
+  },9000);
+}
+
+document.getElementById("golden").addEventListener("click",()=>{
+
+  if(!goldenVisible) return;
+
+  const bonus=Math.max(
+    25,
+    cps()*60+state.clickPower*20
+  );
+
+  earn(bonus);
+
+  document.getElementById("golden").style.display="none";
+
+  goldenVisible=false;
+
+  clearTimeout(spawnGolden.timer);
+
+  toast("GOLDEN ORANGE! +"+number(bonus)+" ORANGES!");
+
+  update();
+  save();
+});
+
+/* PASSIVE PRODUCTION */
+
+setInterval(()=>{
+
+  const now=Date.now();
+  const elapsed=Math.min((now-lastUpdate)/1000,2);
+
+  lastUpdate=now;
+
+  const gain=cps()*elapsed;
+
+  if(gain>0) {
+    earn(gain);
+  }
+
+  update();
+
+},250);
+
+/* AUTOSAVE */
+
+setInterval(save,5000);
+
+window.addEventListener("beforeunload",save);
+
+/* GOLDEN ORANGE TIMER */
+
+setInterval(spawnGolden,35000);
+
+/* START GAME */
+
+load();
+update();
+
+setTimeout(()=>{
+  const loading=document.getElementById("loading");
+
+  loading.style.opacity="0";
+
+  setTimeout(()=>{
+    loading.remove();
+  },550);
+
+},1000);
+
+/* SAVE WHEN TAB IS HIDDEN */
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden) save();
+});
+
+</script>
+</body>
+</html>
