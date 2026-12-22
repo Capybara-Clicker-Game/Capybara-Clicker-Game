@@ -842,6 +842,7 @@ let lastRender = 0;
 /* NUMBER FORMATTING */
 
 function number(n) {
+  if(n>0 && n<1) return n.toFixed(1);
   if(n>=1e15) return (n/1e15).toFixed(2)+"Q";
   if(n>=1e12) return (n/1e12).toFixed(2)+"T";
   if(n>=1e9) return (n/1e9).toFixed(2)+"B";
