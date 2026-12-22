@@ -629,6 +629,8 @@ footer {
   <div class="header-right">
     <div class="pill" id="headerCoins">🪙 0</div>
     <div class="pill">💾 AUTOSAVE</div>
+    <button class="pill" id="musicToggle" type="button" aria-pressed="false">▶ MUSIC</button>
+    <audio id="backgroundMusic" src="run_it_back_instrumental.mp3" loop preload="none"></audio>
   </div>
 </header>
 
@@ -698,7 +700,7 @@ const generators = [
     icon:"🐹",
     desc:"A tiny helper capybara.",
     base:15,
-    rate:0.2
+    rate:0.1
   },
   {
     name:"Orange Tree",
@@ -807,6 +809,18 @@ const achievementList = [
     test:s=>s.total>=1000000
   }
 ];
+
+
+// Expand the achievement collection to 100 milestones.
+for(let i=achievementList.length;i<100;i++){
+  const tier=i-achievementList.length+1;
+  const target=Math.pow(2,tier+6);
+  achievementList.push({
+    name:"Orange Legend "+String(i+1).padStart(3,"0"),
+    description:"Earn "+number(target)+" oranges in total.",
+    test:s=>s.total>=target
+  });
+}
 
 /* GAME DATA */
 
@@ -919,6 +933,24 @@ function createParticles(x,y) {
 }
 
 document.getElementById("capy").addEventListener("click",clickCapy);
+
+const music=document.getElementById("backgroundMusic");
+const musicToggle=document.getElementById("musicToggle");
+musicToggle.addEventListener("click",async()=>{
+  if(music.paused){
+    try{
+      await music.play();
+      musicToggle.textContent="Ⅱ MUSIC";
+      musicToggle.setAttribute("aria-pressed","true");
+    }catch(error){
+      toast("Add run_it_back_instrumental.mp3 to the game repository first.");
+    }
+  }else{
+    music.pause();
+    musicToggle.textContent="▶ MUSIC";
+    musicToggle.setAttribute("aria-pressed","false");
+  }
+});
 
 /* GENERATOR BUYING */
 
