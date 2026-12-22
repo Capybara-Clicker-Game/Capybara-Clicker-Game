@@ -127,13 +127,67 @@ header {
 
 /* MAIN LAYOUT */
 
-main {
-  width:min(1350px,100%);
+main.game-layout {
+  width:min(1600px,100%);
   margin:auto;
-  padding:20px;
+  padding:16px;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 390px;
-  gap:20px;
+  grid-template-columns:minmax(235px,285px) minmax(380px,1fr) minmax(270px,330px);
+  align-items:start;
+  gap:14px;
+}
+
+.left-rail,.right-rail {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+}
+
+.menu-panel {
+  min-width:0;
+  padding:12px;
+  overflow:hidden;
+}
+
+.menu-panel > .section-title {
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  cursor:pointer;
+  user-select:none;
+  margin:0;
+  padding:3px 2px 10px;
+}
+
+.menu-panel > .section-title::-webkit-details-marker { display:none; }
+.menu-panel[open] > .section-title { margin-bottom:10px; }
+.collapse-mark {
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  border:3px solid var(--ink);
+  border-radius:7px;
+  background:#ffcf70;
+  position:relative;
+}
+.collapse-mark:before,.collapse-mark:after {
+  content:"";
+  position:absolute;
+  background:var(--ink);
+  border-radius:2px;
+}
+.collapse-mark:before { width:10px;height:3px;left:3px;top:7px; }
+.collapse-mark:after { width:3px;height:10px;left:7px;top:3px; }
+.menu-panel[open] .collapse-mark:after { display:none; }
+
+.play-area {
+  min-height:min(760px,calc(100vh - 125px));
+  height:calc(100vh - 125px);
+  max-height:900px;
+  min-width:0;
 }
 
 .panel {
@@ -351,11 +405,29 @@ main {
   min-width:0;
 }
 
-.shop,
-.upgrades,
-.achievements {
-  padding:17px;
+.shop,.upgrades,.achievements,.stats-panel { padding:12px; }
+
+.achievement-progress {
+  background:#fff0c9;
+  border:3px solid var(--ink);
+  border-radius:10px;
+  padding:7px 9px;
+  font-weight:700;
+  margin-bottom:9px;
+  text-align:center;
 }
+
+.stat-line {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:9px 2px;
+  border-bottom:2px dashed #d9bd8c;
+  font-size:14px;
+}
+.stat-line:last-child { border-bottom:0; }
+.stat-line b { white-space:nowrap; }
 
 .section-title {
   font-size:25px;
@@ -555,18 +627,25 @@ footer {
 
 /* RESPONSIVE */
 
-@media(max-width:900px) {
-  main {
-    grid-template-columns:1fr;
+@media(max-width:1050px) {
+  main.game-layout {
+    grid-template-columns:minmax(210px,1fr) minmax(320px,1.5fr);
   }
+  .right-rail { grid-column:1 / -1; }
+  .right-rail .shop { width:100%; }
+}
 
+@media(max-width:700px) {
+  main.game-layout {
+    display:flex;
+    flex-direction:column;
+    padding:10px;
+  }
+  .left-rail,.right-rail,.play-area { width:100%; }
   .play-area {
-    min-height:560px;
-  }
-
-  .side {
-    display:grid;
-    grid-template-columns:1fr;
+    order:-1;
+    height: min(68vh,650px);
+    min-height:490px;
   }
 }
 
@@ -596,6 +675,7 @@ footer {
 
   .play-area {
     min-height:490px;
+    height:68vh;
     padding:12px;
   }
 
@@ -634,51 +714,54 @@ footer {
   </div>
 </header>
 
-<main>
+<main class="game-layout">
 
-  <!-- MAIN CLICKING AREA -->
+  <!-- LEFT COLUMN: UPGRADES, ACHIEVEMENTS, STATS -->
+  <aside class="left-rail">
+    <details class="panel menu-panel upgrades" open>
+      <summary class="section-title">UPGRADES <span class="collapse-mark"></span></summary>
+      <div id="upgradeList"></div>
+    </details>
+
+    <details class="panel menu-panel achievements">
+      <summary class="section-title">ACHIEVEMENTS <span class="collapse-mark"></span></summary>
+      <div class="achievement-progress" id="achievementProgress">0 / 100 unlocked</div>
+      <div id="achievements"></div>
+    </details>
+
+    <details class="panel menu-panel stats-panel">
+      <summary class="section-title">STATS <span class="collapse-mark"></span></summary>
+      <div class="stat-line"><span>Total oranges earned</span><b id="totalStat">0</b></div>
+      <div class="stat-line"><span>Oranges per click</span><b id="clickStat">1</b></div>
+      <div class="stat-line"><span>Generators owned</span><b id="ownedStat">0</b></div>
+      <div class="stat-line"><span>Achievements</span><b id="achievementStat">0 / 100</b></div>
+    </details>
+  </aside>
+
+  <!-- CENTER COLUMN: THE MAIN CLICKER -->
   <section class="panel play-area" id="playArea">
-
     <div class="sun"></div>
     <div class="cloud"></div>
     <div class="cloud cloud-two"></div>
-
     <div class="stats">
       <div class="coins" id="coins">0 oranges</div>
       <div class="cps" id="cps">0 oranges per second</div>
     </div>
-
-    <!-- ACTUAL CAPYBARA IMAGE -->
     <button id="capy" aria-label="Click the capybara">
       <img src="capybara.png" alt="Cute capybara holding an orange">
     </button>
-
-    <div class="click-hint">
-      CLICK THE CAPYBARA!
-    </div>
-
+    <div class="click-hint">CLICK THE CAPYBARA!</div>
     <div class="grass"></div>
   </section>
 
-  <!-- SHOP AND UPGRADES -->
-  <aside class="side">
-
-    <section class="panel shop">
-      <div class="section-title">🛒 GENERATOR SHOP</div>
+  <!-- RIGHT COLUMN: GENERATOR SHOP -->
+  <aside class="right-rail">
+    <details class="panel menu-panel shop" open>
+      <summary class="section-title">GENERATOR SHOP <span class="collapse-mark"></span></summary>
       <div id="generatorList"></div>
-    </section>
-
-    <section class="panel upgrades">
-      <div class="section-title">✨ UPGRADES</div>
-      <div id="upgradeList"></div>
-    </section>
-
-    <section class="panel achievements">
-      <div class="section-title">🏆 ACHIEVEMENTS</div>
-      <div id="achievements"></div>
-    </section>
-
+    </details>
   </aside>
+
 </main>
 
 <footer>
@@ -1108,6 +1191,14 @@ function update() {
   renderGenerators();
   renderUpgrades();
   renderAchievements();
+
+  const owned=state.counts.reduce((a,b)=>a+b,0);
+  const unlocked=state.unlockedAchievements.length;
+  document.getElementById("totalStat").textContent=number(state.total);
+  document.getElementById("clickStat").textContent=number(state.clickPower);
+  document.getElementById("ownedStat").textContent=number(owned);
+  document.getElementById("achievementStat").textContent=unlocked+" / "+achievementList.length;
+  document.getElementById("achievementProgress").textContent=unlocked+" / "+achievementList.length+" unlocked";
 }
 
 /* SAVE GAME */
